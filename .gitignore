@@ -1,0 +1,10 @@
+# Nel repository pubblico vanno SOLO il codice e i file del sito.
+# Tutto il resto (SCHEDA, dati scaricati, sito generato, copie) resta sul PC.
+/*
+!/.gitignore
+!/README.md
+!/.github/
+!/strumenti/
+/strumenti/copie/
+/strumenti/genera.copia-*.py
+__pycache__/

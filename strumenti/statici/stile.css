@@ -1,0 +1,279 @@
+/* Terremoti Oggi - foglio di stile unico. Nessun font esterno, nessun cookie. */
+:root {
+  --testo: #1e2326;
+  --testo-2: #4a5a60;
+  --sfondo: #f3f0ea;
+  --carta: #ffffff;
+  --bordo: #ddd6ca;
+  --verde: #b23a1e;
+  --verde-chiaro: #f6e6e1;
+  --ambra: #8a5a00;
+  --ambra-chiaro: #fdf3dc;
+  --blu: #1f4e79;
+  --raggio: 10px;
+  --larghezza: 920px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--testo);
+  background: var(--sfondo);
+  overflow-wrap: break-word;
+}
+
+a { color: var(--blu); text-underline-offset: 2px; }
+a:hover { color: var(--verde); }
+a:focus-visible, button:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+
+.contenitore { max-width: var(--larghezza); margin: 0 auto; padding: 0 20px; }
+
+/* Avviso bozza (solo in locale) */
+.bozza {
+  background: var(--ambra-chiaro);
+  color: var(--ambra);
+  border-bottom: 1px solid #ecd9a8;
+  font-size: 14px;
+  text-align: center;
+  padding: 6px 16px;
+}
+
+/* Testata */
+.testata { background: var(--carta); border-bottom: 1px solid var(--bordo); }
+.testata .contenitore {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 20px; padding-top: 14px; padding-bottom: 14px;
+}
+.marchio {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 19px; color: var(--testo); text-decoration: none;
+}
+.marchio-segno {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border-radius: 8px; background: var(--verde); color: #fff; font-size: 17px;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.menu a { color: var(--testo-2); text-decoration: none; padding: 6px 0; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--verde); text-decoration: underline; }
+
+/* Titoli e testo */
+main { padding: 36px 0 56px; }
+h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.01em; }
+h2 { font-size: clamp(22px, 4.5vw, 27px); line-height: 1.25; margin: 44px 0 12px; }
+h3 { font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+.sopratitolo { color: var(--verde); font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.intro { font-size: 19px; color: var(--testo-2); max-width: 680px; }
+.piccolo { font-size: 14px; color: var(--testo-2); }
+ul, ol { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+
+/* Briciole */
+.briciole { font-size: 14px; color: var(--testo-2); margin-bottom: 18px; }
+.briciole a { color: var(--testo-2); }
+
+/* Riquadri */
+.riquadro {
+  background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio);
+  padding: 22px; margin: 18px 0;
+}
+.riquadro > :last-child { margin-bottom: 0; }
+.riquadro-verde { background: var(--verde-chiaro); border-color: #e6c3b9; }
+.riquadro-ambra { background: var(--ambra-chiaro); border-color: #ecd9a8; }
+
+.griglia { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 18px 0; }
+.griglia .riquadro { margin: 0; }
+
+/* Pulsanti */
+.pulsante {
+  display: inline-block; background: var(--verde); color: #fff; text-decoration: none;
+  font-weight: 600; padding: 12px 20px; border-radius: 8px; min-height: 44px; text-align: center;
+}
+.pulsante:hover { background: #8e2d16; color: #fff; }
+.pulsante-chiaro { background: var(--carta); color: var(--verde); border: 2px solid var(--verde); }
+.pulsante-chiaro:hover { background: var(--verde-chiaro); color: var(--verde); }
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+
+/* Città */
+.citta { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.citta li { margin: 0; }
+.citta a, .citta span {
+  display: block; padding: 14px 16px; border-radius: var(--raggio); border: 1px solid var(--bordo);
+  background: var(--carta); text-decoration: none; color: var(--testo); font-weight: 600; min-height: 44px;
+}
+.citta a:hover { border-color: var(--verde); }
+.citta small { display: block; font-weight: 400; color: var(--testo-2); font-size: 14px; }
+.citta span { color: var(--testo-2); background: transparent; border-style: dashed; }
+
+/* Scheda ditta */
+.scheda {
+  background: var(--carta); border: 1px solid var(--bordo); border-left: 5px solid var(--verde);
+  border-radius: var(--raggio); padding: 22px; margin: 18px 0;
+}
+.scheda h3 { font-size: 21px; }
+.etichetta {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px; background: var(--verde-chiaro); color: var(--verde);
+  margin-bottom: 10px;
+}
+.dati { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 14px 0; }
+.dati dt { color: var(--testo-2); font-size: 15px; }
+.dati dd { margin: 0; }
+
+/* Passi della guida */
+.passi { list-style: none; padding: 0; counter-reset: passo; }
+.passi > li {
+  counter-increment: passo; position: relative; background: var(--carta);
+  border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 20px 20px 20px 66px; margin: 0 0 14px;
+}
+.passi > li::before {
+  content: counter(passo); position: absolute; left: 18px; top: 18px; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--verde); color: #fff; font-weight: 700;
+  display: grid; place-items: center;
+}
+
+/* Tabelle */
+.tabella-scorri { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; background: var(--carta); font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--bordo); vertical-align: top; }
+th { background: #efede6; }
+
+/* Fonte */
+.fonte { font-size: 14px; color: var(--testo-2); border-top: 1px dashed var(--bordo); padding-top: 10px; margin-top: 14px; }
+
+/* Piede */
+.piede { background: #20302d; color: #d9e2df; font-size: 15px; padding: 32px 0; }
+.piede a { color: #fff; }
+.piede .contenitore { display: grid; gap: 14px; }
+.piede nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .contenitore { padding: 0 16px; }
+  main { padding-top: 24px; }
+  .riquadro, .scheda { padding: 18px 16px; }
+  .passi > li { padding: 60px 16px 16px; }
+  .passi > li::before { left: 16px; top: 16px; }
+  .dati { grid-template-columns: 1fr; gap: 0 0; }
+  .dati dt { margin-top: 8px; }
+  .pulsante { width: 100%; }
+}
+
+/* --- Terremoti --- */
+ul.griglia { list-style: none; padding: 0; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+ul.griglia li { margin: 0; }
+ul.griglia a { display: block; padding: 10px 14px; min-height: 44px; background: var(--carta); border: 1px solid var(--bordo);
+  border-radius: var(--raggio); text-decoration: none; color: var(--testo); font-weight: 600; }
+ul.griglia a:hover { border-color: var(--verde); }
+.tab-scorre { overflow-x: auto; margin: 14px 0; }
+table.eventi td { vertical-align: middle; }
+.col-mag { width: 1%; white-space: nowrap; text-align: center; }
+.mag { display: inline-block; min-width: 3.2em; padding: 3px 8px; border-radius: 6px; font-weight: 700; text-align: center;
+  font-variant-numeric: tabular-nums; }
+.mag a { color: inherit; }
+.m-micro { background: #eceae4; color: #4a5a60; }
+.m-lieve { background: #fdf3dc; color: #7a5000; }
+.m-media { background: #fbe0cf; color: #8a3a0a; }
+.m-forte { background: #8c2f1e; color: #fff; }
+.sotto { display: block; font-size: 14px; color: var(--testo-2); }
+.numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 0; }
+.numeri div { background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 14px; }
+.numeri strong { display: block; font-size: 28px; line-height: 1.1; }
+.numeri span { font-size: 14px; color: var(--testo-2); }
+.scheda-evento { background: var(--carta); border: 1px solid var(--bordo); border-left: 5px solid var(--verde);
+  border-radius: var(--raggio); padding: 18px 20px; margin: 18px 0; }
+.scheda-evento h2 { margin: 0 0 8px; font-size: 18px; color: var(--testo-2); }
+.grande { font-size: 21px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.vivo { background: var(--verde-chiaro); border-radius: var(--raggio); padding: 10px 14px; font-size: 15px; }
+.filtri label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.filtri input { width: 20px; height: 20px; }
+.vuoto { color: var(--testo-2); font-style: italic; }
+.grafico { display: flex; align-items: flex-end; gap: 2px; height: 150px; background: var(--carta); border: 1px solid var(--bordo);
+  border-radius: var(--raggio); padding: 10px 8px 24px; }
+.barra { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; min-width: 0; }
+.barra span { display: block; background: var(--verde); border-radius: 2px 2px 0 0; }
+.barra em { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 10px; color: var(--testo-2); }
+.barra:nth-child(even) em { visibility: hidden; }
+.dettagli { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0; }
+.dettagli div { background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 12px 14px; }
+.dettagli dt { font-size: 14px; color: var(--testo-2); }
+.dettagli dd { margin: 0; font-weight: 600; }
+
+/* --- Tema terremoti: testata scura come la roccia, linea del sismografo --- */
+.testata { background: #1c2124; border-bottom: 0; position: relative; }
+.testata .marchio { color: #fff; }
+.testata .menu a { color: #cfd6d8; }
+.testata .menu a:hover { color: #fff; }
+.marchio-segno { background: #b23a1e; }
+.sismo { position: absolute; left: 0; right: 0; bottom: -10px; height: 20px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpolyline points='0,10 40,10 48,8 52,12 60,10 120,10 126,6 130,15 134,2 138,18 142,5 146,13 150,10 210,10 216,9 220,11 300,10 306,7 310,13 314,10 400,10' fill='none' stroke='%23b23a1e' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") repeat-x;
+  background-size: 400px 20px; }
+.testata + main, main { padding-top: 44px; }
+h1 { border-left: 6px solid #b23a1e; padding-left: 14px; }
+.bozza { background: #fdf3dc; }
+.piede { background: #1c2124; border-top: 4px solid #b23a1e; }
+.scheda-evento { border-left-color: #b23a1e; }
+.fatti { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+.fatti li { background: var(--carta); border: 1px solid var(--bordo); border-left: 4px solid #b23a1e; border-radius: 8px;
+  padding: 10px 14px; margin: 0; }
+.vivo { background: #fbe9e3; border-left: 4px solid #b23a1e; }
+.numeri div { border-top: 3px solid #b23a1e; }
+@media (max-width: 480px) { h1 { padding-left: 10px; border-left-width: 5px; } }
+
+/* --- Consigli grafica 15/12 sera --- */
+.m-micro { background: #e3f1ea; color: #1d6b4a; }
+.m-lieve { background: #fbf0d2; color: #7a5600; }
+.m-media { background: #fde3cf; color: #9a4310; }
+.m-forte { background: #c8382f; color: #fff; }
+.m-molto { background: #6e2a6c; color: #fff; }
+.big { display: flex; gap: 16px; align-items: stretch; margin: 6px 0 12px; }
+.big-mag { flex: 0 0 auto; min-width: 112px; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center; }
+.big-mag span { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .85; }
+.big-mag strong { font-size: 52px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; }
+.big-testo p { margin: 0 0 4px; }
+.big-luogo { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.agg { font-size: 14px; color: var(--testo-2); margin: 0 0 10px; }
+.agg.vecchio { background: #fdf3dc; border-left: 4px solid #c88a00; padding: 8px 12px; border-radius: 6px; color: #5a4000; font-weight: 600; }
+.riassunto { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 12px 16px 12px 34px; margin: 0 0 14px; }
+p.riassunto { padding-left: 16px; }
+.riassunto li { margin: 2px 0; }
+table.conta { width: 100%; border-collapse: collapse; background: var(--carta); }
+table.conta th, table.conta td { padding: 10px 12px; border-bottom: 1px solid var(--bordo); text-align: left; }
+@media (max-width: 600px) {
+  table.eventi thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.eventi, table.eventi tbody { display: block; width: 100%; border: 0; background: none; }
+  table.eventi tr { display: flex; align-items: center; gap: 12px; background: var(--carta); border: 1px solid var(--bordo);
+    border-radius: 10px; padding: 10px 12px; margin: 0 0 8px; }
+  table.eventi tr[hidden] { display: none; }
+  table.eventi td { display: block; border: 0; padding: 0; }
+  table.eventi td.col-mag { width: auto; }
+  table.eventi .mag { font-size: 18px; min-width: 3em; padding: 8px 6px; }
+  .tab-scorre { overflow: visible; }
+  .big-mag { min-width: 96px; }
+  .big-mag strong { font-size: 44px; }
+  .big-luogo { font-size: 18px; }
+}
+
+/* --- Mappa e grafici --- */
+.mappa { margin: 10px 0 18px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; overflow: hidden; }
+.mappa svg { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; max-height: 560px; background: #dfe9ee; }
+.mappa figcaption { padding: 8px 12px; font-size: 14px; color: var(--testo-2); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.legenda span { display: inline-flex; align-items: center; gap: 4px; }
+.legenda i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.grafico { position: relative; padding-left: 30px !important; }
+.g-max { position: absolute; left: 6px; top: 6px; font-size: 11px; color: var(--testo-2); }
+.barra span { background: #b23a1e; }
+.nota-grafico { margin-top: 26px; }
+.barra em { visibility: visible !important; bottom: -22px; font-size: 11px; white-space: nowrap; left: 50%; right: auto; transform: translateX(-50%); }
+.barra:last-child em { transform: translateX(-80%); }
+.mappa svg { aspect-ratio: auto; max-height: none; max-width: 600px; margin: 0 auto; }
+.mappa { background: #dfe9ee; }
+.mappa figcaption { background: var(--carta); }

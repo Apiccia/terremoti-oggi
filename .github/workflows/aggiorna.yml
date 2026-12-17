@@ -1,0 +1,68 @@
+# Ogni ora: scarica i dati INGV, rifà il sito e lo pubblica su GitHub Pages.
+name: Aggiorna il sito
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # ogni ora al minuto 17 (ora UTC)
+  workflow_dispatch:           # pulsante «Run workflow» per lanciarlo a mano
+  push:
+    branches: [main]
+    paths-ignore: [".github/ultimo-giro.txt"]
+
+permissions:
+  contents: write              # solo per il file ultimo-giro.txt (vedi sotto)
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITO_URL: https://apiccia.github.io/terremoti-oggi
+  PREFISSO: /terremoti-oggi
+  REPO_URL: https://github.com/${{ github.repository }}
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Crea il sito dai dati INGV
+        run: python -I strumenti/genera.py
+      - name: Controllo minimo prima di pubblicare
+        run: |
+          n=$(find sito -name '*.html' | wc -l)
+          echo "Pagine create: $n"
+          test "$n" -ge 150
+          test -s sito/index.html && test -s sito/sitemap.xml
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      # GitHub spegne i lavori orari dei repository pubblici dopo 60 giorni senza attività.
+      # Due volte al mese (giorni 1 e 15, ore 03 UTC) si scrive una riga qui per tenerlo acceso.
+      - name: Tieni acceso il lavoro orario
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d)" = "01" -o "$(date -u +%d)" = "15" ] && [ "$(date -u +%H)" = "03" ]; then
+            date -u +"Ultimo giro che tiene acceso il lavoro orario: %Y-%m-%d %H:%M UTC" > .github/ultimo-giro.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/ultimo-giro.txt
+            git commit -m "Tiene acceso il lavoro orario" && git push
+          fi
+
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
