@@ -3,7 +3,7 @@ name: Aggiorna il sito
 
 on:
   schedule:
-    - cron: "17 * * * *"      # ogni ora al minuto 17 (ora UTC)
+    - cron: "41 * * * *"      # ogni ora al minuto 41 (ora UTC)
   workflow_dispatch:           # pulsante «Run workflow» per lanciarlo a mano
   push:
     branches: [main]
